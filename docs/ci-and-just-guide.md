@@ -49,7 +49,7 @@ flowchart LR
 | `just hw-all [merge] [publish]` | 远端触发全量 ROCK 5B+ 回归（默认 `merge=false`，整体刷新该平台结果） |
 | `just hw-build [suites]` | 触发云端构建 `rock5b-build.yml`（不传参数时跑全量分片并更新 `rock5b-latest`） |
 | `just hw-bench [suites] [runs] [source] [merge] [publish] [board]` | 远端触发 Benchmark 套件（自动挑选 1 块空闲板卡，每项跑 `runs=3` 次取算术均值） |
-| `just farm-status` | SSH 查看 `ulan`（`10.1.1.20`）硬件农场 3 块 RK3588 板卡的实时空闲状态与烧录规则 |
+| `just farm-status` | SSH 查看 `ulan`（`wk1.sh1.lava.jcsmt.com`）硬件农场 3 块 RK3588 板卡的实时空闲状态与烧录规则 |
 | `just flow-bench [suites] [runs] [board]` | **双端并行**：同时在 `ulan` 选 1 块空闲板卡跑 `runs=3` 次取均值 + 在 `devstation1` 跑远端 QEMU 模拟取均值 |
 | `just flow-case <cases> [suites] [runs] [board]` | 双端并行跑指定用例（若为 Benchmark 自动跑多次取均值） |
 | `just flow-suite "<suites>" [runs] [board]` | 双端并行跑指定套件（Benchmark 自动多次取均值） |
@@ -111,7 +111,7 @@ just hw-all
 
 ### 4. 单块空闲真机 + 远端 QEMU 双端并行 Flow（Benchmark 多次取均值）
 
-上海 `ulan`（`byx@10.1.1.20`）接入了 3 块 RK3588 板卡（`radxa-rock-5b-plus-00`、`radxa-rock-5b-00`、`radxa-rock-5b-01`）。为避免独占公共硬件农场并保证对比基线一致：
+上海 `ulan`（`byx@wk1.sh1.lava.jcsmt.com`）接入了 3 块 RK3588 板卡（`radxa-rock-5b-plus-00`、`radxa-rock-5b-00`、`radxa-rock-5b-01`）。为避免独占公共硬件农场并保证对比基线一致：
 
 - **仅占 1 块空闲板卡（`board_id=auto`）**：按 `radxa-rock-5b-plus-00 → radxa-rock-5b-00 → radxa-rock-5b-01` 顺序自动挑选**第 1 块 `FREE` 板卡**执行，其余 2 块板卡保持空闲；执行结束后或收到 `Ctrl+C` 时仅释放本次占用的会话。
 - **Benchmark 自动多次执行取均值（默认 `bench_runs=3`）**：通过 `just` 执行任意命令时，脚本自动识别 Benchmark 用例，在该块空闲真机上连续运行 `N` 次并按算术平均值统计（记录 `min` / `max` / `stdev` 与单次原始日志）；非 Benchmark 用例仅运行 1 次。
