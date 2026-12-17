@@ -38,7 +38,7 @@ import extract_benchmarks as eb  # noqa: E402
 import run_rock5b_minilab as rrm  # noqa: E402
 
 
-DEFAULT_MINILAB_HOST = "byx@10.1.1.63"
+DEFAULT_MINILAB_HOST = "byx@10.1.1.20"
 DEFAULT_MINILAB_DIR = "~/zvisor-cases-flow"
 DEFAULT_QEMU_HOST = "devstation1"
 DEFAULT_QEMU_WS = "/data/home/byx/zvisor-cases-verify"
